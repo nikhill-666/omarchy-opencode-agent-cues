@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-The bundled WAV clips in companion/sounds/ were generated locally with the
-local ttsd service using Kokoro (82M) and the bf_emma voice. Kokoro is
-distributed under the Apache License 2.0; confirm the model and voice terms
-before redistributing the audio in a marketplace package.

@@ -64,7 +64,7 @@ companion/
 - `test-sound.sh` gives a one-click preview.
 - The clips were generated with Kokoro 82M and `bf_emma`. Kokoro is Apache 2.0;
   **confirm the model/voice terms for redistributing generated audio before
-  submission.**
+  submission.** See `companion/sounds/NOTICE.md`.
 
 ## Runtime contract
 

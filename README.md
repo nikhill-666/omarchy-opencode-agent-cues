@@ -186,8 +186,8 @@ network access, no telemetry, no account and no API key.
 ## License
 
 MIT for the plugin and scripts. The bundled voice clips were generated locally
-with Kokoro/`bf_emma`; see `LICENSE` for the note on confirming the model and
-voice terms before redistribution.
+with Kokoro/`bf_emma`; see `companion/sounds/NOTICE.md` for the note on
+confirming the model and voice terms before redistribution.
 
 Marketplace and packaging requirements are tracked in
 [MARKETPLACE.md](MARKETPLACE.md).
