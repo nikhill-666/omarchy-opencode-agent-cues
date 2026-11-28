@@ -12,10 +12,20 @@ set -euo pipefail
 
 PKG=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 OC="$HOME/.config/opencode"
-WIDGET="$HOME/.config/omarchy/plugins/nik.agent"
+WIDGET="$HOME/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues"
 STAMP=$(date +%Y%m%d-%H%M%S)
 DRY=0
-[[ ${1:-} == "--dry-run" ]] && DRY=1
+ASSUME_YES=0
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY=1 ;;
+    --yes | -y) ASSUME_YES=1 ;;
+    *)
+      echo "usage: $0 [--dry-run] [--yes]" >&2
+      exit 2
+      ;;
+  esac
+done
 
 say() { printf '%s\n' "$*"; }
 run() {
@@ -34,6 +44,21 @@ fi
 default_agent=$(omarchy default agent 2>/dev/null || true)
 if [[ -n ${default_agent:-} && ${default_agent:-} != "opencode" ]]; then
   say "note: your default agent is '$default_agent'; these cues only follow OpenCode."
+fi
+
+say "This will:"
+say "  - put OpenCode Agent Cues on the Omarchy bar"
+say "  - install the OpenCode companion and 51 voice clips under ~/.config/opencode"
+say "  - register the companion in ~/.config/opencode/opencode.json"
+say "  - turn off OpenCode's built-in attention notifications/sound in cli.json"
+say "  - write ~/.config/opencode/agent-sounds.json (voice on)"
+say "  OpenCode config backups are kept as *.bak-agent-cues-$STAMP."
+if ((!DRY && !ASSUME_YES)); then
+  read -r -p "Continue? [y/N] " answer
+  [[ $answer =~ ^[Yy]$ ]] || {
+    echo "cancelled"
+    exit 1
+  }
 fi
 
 # 1. Make the widget available in the Omarchy plugin directory.
@@ -131,11 +156,11 @@ fi
 export OMARCHY_PATH=${OMARCHY_PATH:-/usr/share/omarchy}
 if ((DRY)); then
   say "  + omarchy-shell shell reloadPlugins"
-  say "  + omarchy bar put nik.agent --section right --after omarchy.tray"
+  say "  + omarchy bar put io.github.nikhill-666.opencode-agent-cues --section right --after omarchy.tray"
 else
   omarchy-shell shell reloadPlugins >/dev/null 2>&1 || true
   sleep 1
-  omarchy bar put nik.agent --section right --after omarchy.tray ||
+  omarchy bar put io.github.nikhill-666.opencode-agent-cues --section right --after omarchy.tray ||
     say "warning: could not place the widget; add it from the bar settings."
 fi
 

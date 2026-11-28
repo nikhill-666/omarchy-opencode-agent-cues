@@ -8,7 +8,7 @@ set -euo pipefail
 
 PKG=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 OC="$HOME/.config/opencode"
-WIDGET="$HOME/.config/omarchy/plugins/nik.agent"
+WIDGET="$HOME/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 if [[ ${1:-} != "--yes" ]]; then
@@ -18,7 +18,7 @@ This removes:
   - ~/.config/opencode/plugins/agent-sounds
   - the wav files this package put in ~/.config/opencode/sounds
   - ~/.config/opencode/agent-sounds.json
-  - the nik.agent bar widget (disabled and removed from ~/.config/omarchy/plugins)
+  - the OpenCode Agent Cues bar widget (io.github.nikhill-666.opencode-agent-cues)
 
 It does not touch your sessions or other plugins. Re-run with --yes to proceed.
 MSG
@@ -67,8 +67,8 @@ rm -f "$OC/agent-sounds.json"
 
 # Remove the bar widget.
 export OMARCHY_PATH=${OMARCHY_PATH:-/usr/share/omarchy}
-omarchy plugin disable nik.agent >/dev/null 2>&1 || true
-omarchy plugin remove nik.agent --yes >/dev/null 2>&1 || true
+omarchy plugin disable io.github.nikhill-666.opencode-agent-cues >/dev/null 2>&1 || true
+omarchy plugin remove io.github.nikhill-666.opencode-agent-cues --yes >/dev/null 2>&1 || true
 
 echo "Removed OpenCode Agent Cues."
 echo "OpenCode's attention notifications/sound remain off in cli.json if you want them back."

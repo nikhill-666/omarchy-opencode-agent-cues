@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nik.agent",
-  "name": "OpenCode Agent",
+  "id": "io.github.nikhill-666.opencode-agent-cues",
+  "name": "OpenCode Agent Cues",
   "version": "0.2.0",
-  "author": "nik",
+  "author": "nikhill-666",
   "license": "MIT",
   "description": "Animated OpenCode agent state in the Omarchy bar: a calm ring at idle, a comet tracing an infinity symbol while it thinks, and a pulsing ? or ! when it needs you. Bundles the OpenCode companion, 51 pre-rendered voice clips and a right-click voice toggle. No TTS required to use it.",
   "kinds": [

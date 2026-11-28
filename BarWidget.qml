@@ -15,7 +15,7 @@ import qs.Ui
 // agent-sounds OpenCode plugin. A stale file (server gone) reads as idle.
 BarWidget {
   id: root
-  moduleName: "nik.agent"
+  moduleName: "io.github.nikhill-666.opencode-agent-cues"
 
   readonly property string voicePath: Quickshell.env("HOME") + "/.config/opencode/agent-sounds.json"
   property bool voiceOn: true
@@ -101,7 +101,7 @@ BarWidget {
     if (!prefs || typeof prefs !== "object" || Array.isArray(prefs)) prefs = ({})
     prefs.voice = enabled
     try { voiceFile.setText(JSON.stringify(prefs)) }
-    catch (e) { console.log("nik.agent: voice prefs save failed: " + e) }
+    catch (e) { console.log("opencode-agent-cues: voice prefs save failed: " + e) }
   }
 
   function testVoice() {

@@ -35,20 +35,21 @@ tooltip names the state and the number of sessions.
 From the plugin store:
 
 ```sh
-omarchy plugin add <repository-url>
-~/.config/omarchy/plugins/nik.agent/install.sh
+omarchy plugin add https://github.com/nikhill-666/omarchy-opencode-agent-cues.git --enable
+~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues/install.sh
 ```
 
 From a clone anywhere:
 
 ```sh
-git clone <repository-url> ~/opencode-agent-cues
+git clone https://github.com/nikhill-666/omarchy-opencode-agent-cues.git ~/opencode-agent-cues
 ~/opencode-agent-cues/install.sh
 ```
 
-`install.sh` is idempotent. It:
+`install.sh` asks for confirmation before changing OpenCode's config; pass
+`--yes` for an unattended install. It is idempotent and:
 
-1. copies the widget into `~/.config/omarchy/plugins/nik.agent` when run from
+1. copies the widget into `~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues` when run from
    a clone,
 2. installs the OpenCode companion into `~/.config/opencode/plugins/agent-sounds`
    and the 51 clips into `~/.config/opencode/sounds`,
@@ -140,8 +141,8 @@ Phrases live in that script. This is not needed to use or install the plugin.
 ## Updating
 
 ```sh
-omarchy plugin update nik.agent
-~/.config/omarchy/plugins/nik.agent/install.sh
+omarchy plugin update io.github.nikhill-666.opencode-agent-cues
+~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues/install.sh
 ```
 
 Then restart the shell if the chip was already loaded.
@@ -149,7 +150,7 @@ Then restart the shell if the chip was already loaded.
 ## Uninstall
 
 ```sh
-~/.config/omarchy/plugins/nik.agent/uninstall.sh --yes
+~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues/uninstall.sh --yes
 # or, for a manual clone:
 ~/opencode-agent-cues/uninstall.sh --yes
 ```
@@ -160,8 +161,8 @@ OpenCode's own attention settings stay off in `cli.json`; re-enable
 
 ## Troubleshooting
 
-- **The chip is missing.** `omarchy plugin validate ~/.config/omarchy/plugins/nik.agent`,
-  then `omarchy bar put nik.agent --section right --after omarchy.tray`.
+- **The chip is missing.** `omarchy plugin validate ~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues`,
+  then `omarchy bar put io.github.nikhill-666.opencode-agent-cues --section right --after omarchy.tray`.
 - **It stays idle with OpenCode running.** `opencode plugin list | grep agent-sounds`;
   check `~/.local/state/opencode/agent-state.json`. A config reload or
   `opencode service restart` picks up a newly installed companion.

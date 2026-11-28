@@ -1,7 +1,7 @@
 # Marketplace requirements and status
 
 This is the packaging and submission checklist for **OpenCode Agent Cues**
-(`nik.agent`). It is deliberately scoped to **OpenCode**: the plugin follows one
+(`io.github.nikhill-666.opencode-agent-cues`). It is deliberately scoped to **OpenCode**: the plugin follows one
 agent harness, not every harness Omarchy can launch.
 
 ## Package layout
@@ -27,21 +27,22 @@ companion/
 
 ## Manifest
 
-- `id: nik.agent`, `name: OpenCode Agent`, `version: 0.2.0`
+- `id: io.github.nikhill-666.opencode-agent-cues`, `name: OpenCode Agent Cues`, `version: 0.2.0`
 - `kinds: ["bar-widget"]`, `entryPoints.barWidget: BarWidget.qml`
 - `barWidget`: display name `agent`, category `Tools`, `allowMultiple: false`,
   default section `right`, aliases `opencode|agent|ai|thinking|busy|waiting`
-- Validated with `omarchy plugin validate ~/.config/omarchy/plugins/nik.agent`
+- Validated with `omarchy plugin validate ~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues`
 - No network, npm, or external runtime beyond Omarchy's Quickshell and OpenCode.
 
 ## Install and zero-config
 
-- `omarchy plugin add <repo>` clones and enables the widget; the repo root is
+- `omarchy plugin add https://github.com/nikhill-666/omarchy-opencode-agent-cues.git --enable` clones and enables the widget; the repo root is
   the plugin root.
 - `install.sh` detects OpenCode, installs the companion and clips, merges the
   two OpenCode config files with backups, writes the voice preference and puts
-  the widget on the bar. It warns (but continues) when `omarchy default agent`
-  is not `opencode`, because the chip will otherwise stay idle.
+  the widget on the bar. It lists every config change and asks for confirmation
+  (or takes `--yes`), and warns when `omarchy default agent` is not `opencode`,
+  because the chip will otherwise stay idle.
 - There is no agent picker by design; the earlier agent-agnostic adapter plan is
   not part of this package.
 - The widget idles cleanly if the companion is missing, so a partial install
@@ -92,7 +93,7 @@ companion/
 | `~/.config/opencode/plugins/agent-sounds/` | install.sh | companion code |
 | `~/.config/opencode/sounds/` | install.sh | bundled clips |
 | `~/.local/state/opencode/agent-state.json` | companion | widget state |
-| `~/.config/omarchy/plugins/nik.agent/` | `omarchy plugin add` | the widget |
+| `~/.config/omarchy/plugins/io.github.nikhill-666.opencode-agent-cues/` | `omarchy plugin add` | the widget |
 | `$TMPDIR/opencode-agent-sounds/` | companion | event dedupe/claim files, pruned after 12 h |
 
 No secrets, credentials, prompts or transcripts are stored in any of these.
