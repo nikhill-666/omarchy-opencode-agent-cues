@@ -1,0 +1,15 @@
+{
+  "idle": "OpenCode · idle",
+  "working": {
+    "one": "OpenCode · thinking",
+    "other": "OpenCode · thinking (%1 sessions)"
+  },
+  "question": {
+    "one": "OpenCode · waiting for your answer",
+    "other": "OpenCode · waiting for your answer (%1 sessions)"
+  },
+  "permission": {
+    "one": "OpenCode · waiting for permission",
+    "other": "OpenCode · waiting for permission (%1 sessions)"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "nik.agent",
+  "name": "OpenCode Agent",
+  "version": "0.2.0",
+  "author": "nik",
+  "license": "MIT",
+  "description": "Animated OpenCode agent state in the Omarchy bar: a calm ring at idle, a comet tracing an infinity symbol while it thinks, and a pulsing ? or ! when it needs you. Bundles the OpenCode companion, 51 pre-rendered voice clips and a right-click voice toggle. No TTS required to use it.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "agent",
+    "description": "OpenCode thinking (infinity trace) / waiting / idle, with optional bundled voice cues.",
+    "category": "Tools",
+    "aliases": [
+      "opencode",
+      "agent",
+      "ai",
+      "thinking",
+      "busy",
+      "waiting"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
